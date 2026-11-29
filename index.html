@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#bbf7d0" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Number Guesser // Neo-Brutalist Edition</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23fde047' stroke='%23000' stroke-width='8'/><text y='70' x='20' font-size='60' font-weight='900' font-family='sans-serif'>?</text></svg>">
+</head>
+<body>
+
+  <!-- Floating Decorative Background Stickers (Retro Neo-Brutalist Decals) -->
+  <div class="bg-decor decor-star-1">
+    <svg width="48" height="48" viewBox="0 0 100 100" fill="#ffffff" stroke="#000000" stroke-width="8">
+      <path d="M50 0 C50 35 65 50 100 50 C65 50 50 65 50 100 C50 65 35 50 0 50 C35 50 50 35 50 0 Z" />
+    </svg>
+  </div>
+  <div class="bg-decor decor-star-2">
+    <svg width="54" height="54" viewBox="0 0 100 100" fill="#fde047" stroke="#000000" stroke-width="8">
+      <path d="M50 0 C50 35 65 50 100 50 C65 50 50 65 50 100 C50 65 35 50 0 50 C35 50 50 35 50 0 Z" />
+    </svg>
+  </div>
+  <div class="bg-decor decor-star-3">
+    <svg width="42" height="42" viewBox="0 0 100 100" fill="#f472b6" stroke="#000000" stroke-width="8">
+      <path d="M50 0 C50 35 65 50 100 50 C65 50 50 65 50 100 C50 65 35 50 0 50 C35 50 50 35 50 0 Z" />
+    </svg>
+  </div>
+  <div class="bg-decor decor-shape-1">
+    <svg width="60" height="60" viewBox="0 0 100 100" fill="#38bdf8" stroke="#000000" stroke-width="8">
+      <polygon points="50,5 95,95 5,95" />
+    </svg>
+  </div>
+
+  <!-- Confetti Canvas for Victory Blast -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+
+    <!-- Top Bar Navigation / Badges -->
+    <header class="top-bar">
+      <div class="brand-badge">
+        <span>⚡</span> NEO-BRUTALIST GUESSER
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound">
+          <span>🔊</span> Sound: ON
+        </button>
+        <button class="icon-btn" id="btn-reset" title="Restart Game">
+          <span>🔄</span> Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Window Card -->
+    <section class="game-card">
+
+      <!-- Retro Window Header -->
+      <div class="window-header">
+        <div class="window-dots">
+          <span class="window-dot dot-red"></span>
+          <span class="window-dot dot-yellow"></span>
+          <span class="window-dot dot-green"></span>
+        </div>
+        <div class="window-title">GAME_SESSION.EXE</div>
+        <span class="header-tag">MAIN.JAVA LOGIC</span>
+      </div>
+
+      <!-- Card Content -->
+      <div class="card-content">
+
+        <!-- Title Section -->
+        <div class="title-section">
+          <h1 class="main-title">
+            GUESS THE <span class="title-highlight">SECRET</span> NUMBER
+          </h1>
+          <p class="subtitle">
+            A random number between <strong>1 and 100</strong> has been chosen. Can you guess it?
+          </p>
+        </div>
+
+        <!-- Secret Vault Box & Turn Counters -->
+        <div class="vault-banner">
+          <div class="vault-secret">
+            <div class="secret-box" id="secret-box">?</div>
+            <div class="vault-info">
+              <span class="vault-label">Target Status</span>
+              <span class="vault-range-text">LOCKED [ 1 &mdash; 100 ]</span>
+            </div>
+          </div>
+
+          <div class="vault-stats">
+            <div class="stat-chip">
+              <span class="stat-chip-label">Attempts</span>
+              <span class="stat-chip-value" id="attempts-display">0</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip-label">Best Record</span>
+              <span class="stat-chip-value" id="best-score-display">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Range Clue Tracker (Visual Narrowing Gauge) -->
+        <div class="range-tracker">
+          <div class="range-tracker-header">
+            <span>Range Clue Meter:</span>
+            <span>Possible Window</span>
+          </div>
+          <div class="range-bar-track">
+            <div class="range-bar-fill" id="range-bar-fill" style="left: 0%; width: 100%;"></div>
+          </div>
+          <div class="range-labels">
+            <span>Min: <strong id="range-min-text">1</strong></span>
+            <span>Max: <strong id="range-max-text">100</strong></span>
+          </div>
+        </div>
+
+        <!-- DYNAMIC POP-UP FEEDBACK CONTAINER (High / Low / Invalid / Alert) -->
+        <div class="popup-container" id="popup-container">
+          <!-- Pop-up content rendered dynamically via app.js -->
+        </div>
+
+        <!-- Input Form Section -->
+        <div class="input-section">
+          <div class="input-row">
+            <div class="guess-input-wrapper">
+              <input 
+                type="number" 
+                id="guess-input" 
+                class="guess-input" 
+                placeholder="Enter 1 - 100..." 
+                min="1" 
+                max="100" 
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autofocus 
+                autocomplete="off"
+              />
+            </div>
+            <button class="btn-neo btn-submit" id="btn-submit">
+              GUESS 🚀
+            </button>
+          </div>
+
+          <!-- Quick Action Helpers -->
+          <div class="actions-row">
+            <div class="quick-picks">
+              <span class="quick-label">Quick:</span>
+              <button class="quick-btn" data-quick="mid" title="Guess middle of current range">½ Mid</button>
+              <button class="quick-btn" data-quick="+1" title="Increase by 1">+1</button>
+              <button class="quick-btn" data-quick="-1" title="Decrease by 1">-1</button>
+              <button class="quick-btn" data-quick="clear" title="Clear input">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turn History Ledger -->
+        <div class="history-section">
+          <div class="history-header">
+            <div class="history-title">
+              <span>📋 Turn Ledger</span>
+              <span class="history-count" id="history-count">0</span>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 700; color: #64748b;">(Latest first)</span>
+          </div>
+          <div class="history-list" id="history-list">
+            <span class="history-empty">No guesses logged yet. Your turn trail will appear here!</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Technical / Logic Card -->
+    <footer class="info-card">
+      <div class="info-text">
+        ⚡ <strong>Logic Backend:</strong> Synchronized with <span class="code-pill">Main.java</span> (Math.random() * 100 + 1)
+      </div>
+      <div>
+        <span class="brand-badge" style="background: var(--color-lime); font-size: 0.72rem; padding: 4px 10px;">
+          100% NEO-BRUTALIST
+        </span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- GRAND VICTORY CELEBRATION POP-UP MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header-banner">
+        <h2 class="modal-header-title">🎉 BINGO! CRACKED IT! 🎉</h2>
+      </div>
+      <div class="modal-body">
+        <div class="victory-badge">
+          <span class="victory-badge-label">The Secret Number Was</span>
+          <span class="victory-badge-number" id="victory-number">77</span>
+        </div>
+
+        <div class="victory-stats-grid">
+          <div class="victory-stat-box">
+            <div class="victory-stat-label">Total Attempts</div>
+            <div class="victory-stat-val" id="victory-attempts">5 Turns</div>
+          </div>
+          <div class="victory-stat-box">
+            <div class="victory-stat-label">All-Time Best</div>
+            <div class="victory-stat-val" id="victory-best">5 Turns</div>
+          </div>
+        </div>
+
+        <div class="victory-rank-pill" id="victory-rank">
+          ⚡ BINARY SEARCH PRO
+        </div>
+
+        <p style="font-weight: 700; font-size: 0.9rem; color: #475569;">
+          "Thank you for playing the Number Guessing Game!"
+        </p>
+
+        <div class="modal-actions">
+          <button class="btn-neo btn-play-again" id="btn-play-again">
+            PLAY AGAIN 🔄
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

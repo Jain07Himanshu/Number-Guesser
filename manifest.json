@@ -1,0 +1,17 @@
+{
+  "name": "Neo-Brutalist Number Guesser",
+  "short_name": "Number Guesser",
+  "description": "Retro Neo-Brutalist Random Number Guessing Game",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#bbf7d0",
+  "theme_color": "#bbf7d0",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23fde047' stroke='%23000' stroke-width='8'/><text y='70' x='22' font-size='60' font-weight='900' font-family='sans-serif'>?</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
